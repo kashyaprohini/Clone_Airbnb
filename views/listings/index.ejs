@@ -1,0 +1,36 @@
+<% layout("layouts/boilerplate") -%>
+<body>
+    <h3>All Listing..</h3>
+<!-- <form method="GET" action="/listings/new">
+    <button> Create New </button>
+</form> -->
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-3">
+
+<% for( let list of alllist){ %>
+    <a href="/listings/<%=list._id%>">  
+<div class="card col" style="width: 20rem;">
+  <img src="<%= list.image %>" class="card-img-top" alt="..."style="height: 20rem;">
+  <div class="card-body">
+    <p class="card-text">
+    <b>     <%= list.title %> </b>
+        <br>
+        &#8377 <%= list.price.toLocaleString("en-IN")%> / Night
+    </p>
+  </div>
+</div>
+</a>
+<% }%>
+
+</div>
+
+
+    <!-- <ul>
+        <% for( let list of alllist){ %>
+        <li>
+            <a href="/listings/<%=list._id%>">  <%= list.title %> </a>
+        </li>
+        <% }%>
+    </ul> -->
+
+</body>
